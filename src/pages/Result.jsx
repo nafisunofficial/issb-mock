@@ -26,8 +26,9 @@ export default function Result() {
     );
   }
 
+  const total = attempt.total || 0;
   const avgTimePerQ =
-    attempt.total > 0 ? Math.round(attempt.timeTakenSec / attempt.total) : 0;
+    total > 0 ? Math.round(attempt.timeTakenSec / total) : 0;
 
   return (
     <div className="max-w-3xl mx-auto p-4">
@@ -38,9 +39,15 @@ export default function Result() {
         <div className="text-6xl font-bold text-blue-600 dark:text-blue-400 my-4">
           {Math.round(attempt.score)}%
         </div>
-        <div className="text-gray-500 dark:text-gray-400">
-          {attempt.correct} / {attempt.total} correct
-        </div>
+        {attempt.mode === 'full' ? (
+          <div className="text-gray-500 dark:text-gray-400">
+            {attempt.correct} / {total} correct
+          </div>
+        ) : (
+          <div className="text-gray-500 dark:text-gray-400">
+            {attempt.correct} correct · {total} questions
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-3 gap-3 mb-8">

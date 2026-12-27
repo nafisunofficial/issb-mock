@@ -131,7 +131,10 @@ export default function Profile() {
               >
                 <div>
                   <div className="font-medium">
-                    {Math.round(a.score)}% · {a.correct}/{a.total}
+                    {Math.round(a.score)}% ·{' '}
+                    {a.mode === 'full'
+                      ? `${a.correct}/${a.total}`
+                      : `${a.correct} correct (${a.total} Q)`}
                   </div>
                   <div className="text-xs text-gray-500">
                     {new Date(a.endedAt).toLocaleString()}
